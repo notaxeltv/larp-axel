@@ -1,3 +1,9 @@
 /target
 **/*.rs.bk
 
+# Graphify & Cursor local setup
+graphify-out/
+.cursor/
+.cursorignore
+.graphifyignore
+.graphifyrc
