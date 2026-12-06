@@ -1,0 +1,6 @@
+﻿---
+description: Analisi log di crash, exit code e offset di memoria di larp
+globs: ["**/*.log", "docs/troubleshooting-and-crashes.md"]
+alwaysApply: false
+---
+- Quando analizzi un `crashes.log`, un exit code o un offset (`+0x...`), consulta prima `docs/troubleshooting-and-crashes.md` e usa `query_graph` per risalire al modulo responsabile prima di proporre modifiche al codice.

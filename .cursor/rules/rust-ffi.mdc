@@ -1,0 +1,7 @@
+﻿---
+description: Regole di sicurezza per codice Rust, FFI, COM e unsafe in larp-axel
+globs: ["crates/**/*.rs", "apps/**/*.rs"]
+alwaysApply: false
+---
+- Prima di scrivere o modificare blocchi `unsafe`, puntatori raw o chiamate COM (`windows` crate), verifica ownership, lifetime e allineamento della memoria.
+- Evita `.unwrap()` o `.expect()` nei percorsi critici di rendering, audio o input: propaga gli errori o registra un log diagnostico mirato.
