@@ -1,0 +1,7 @@
+﻿---
+description: Debugging D3D12, DXGI, pipeline state e shader HLSL/DXIL
+globs: ["**/d3d12/**", "**/dxgi/**", "**/shader*", "**/*.hlsl"]
+alwaysApply: false
+---
+- Per errori `DXGI_ERROR_DEVICE_REMOVED` (`-2005270523`) o crash driver (es. `amdxc64` / `-1073741819`), controlla prima: stati delle resource barrier, root signature, dimensione dei descriptor heap e allineamento a 256 byte dei constant buffer.
+- Mantieni sempre la compatibilità cross-vendor (NVIDIA e AMD) e rispetta i preset di memoria VRAM (`series-s` vs `series-x`).
