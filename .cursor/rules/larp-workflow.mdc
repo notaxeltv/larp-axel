@@ -1,0 +1,8 @@
+---
+description: Flusso di lavoro ottimizzato per larp-axel
+alwaysApply: true
+---
+- **Esplorazione:** Usa i tool MCP di `graphify` (`query_graph`, `affected`) prima di leggere file in `crates/` o fare grep.
+- **Librerie/API:** Usa `context7` per verificare firme aggiornate di crate Rust (`windows`, ecc.) prima di scrivere codice.
+- **Bug complessi:** Attiva `sequential-thinking` solo per crash GPU, race condition o problemi D3D12/shader.
+- **Compilazione:** Usa `cargo check -p larp` invece di `cargo build --release` per validare le modifiche.
