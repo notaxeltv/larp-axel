@@ -264,10 +264,18 @@ fn xml_attr_in_tag(xml: &str, tag: &str, attr: &str) -> Option<String> {
 }
 
 fn is_safe_rel_path(rel: &str) -> bool {
-    !rel.is_empty()
-        && Path::new(rel)
-            .components()
-            .all(|c| matches!(c, std::path::Component::Normal(_)))
+    // Reject drive prefixes and rooted paths even when the host separator
+    // would otherwise treat `C:\foo` / `\foo` as a single Normal component.
+    if rel.is_empty() || rel.contains(':') {
+        return false;
+    }
+    let trimmed = rel.trim_start_matches(['/', '\\']);
+    if trimmed.len() != rel.len() {
+        return false;
+    }
+    Path::new(rel)
+        .components()
+        .all(|c| matches!(c, std::path::Component::Normal(_)))
 }
 
 fn xml_attr(tag_slice: &str, attr: &str) -> Option<String> {
@@ -463,6 +471,18 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("larp_detect_test_{name}_{nanos}"));
         std::fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn recommend_profile_defaults_when_gpu_unknown() {
+        assert_eq!(
+            recommend_profile(None),
+            HardwareRecommendation {
+                console: ConsoleSelection::SeriesS,
+                stream_budget: BudgetSelection::Mb(2500),
+                nv_heap_mb: 1024,
+            }
+        );
     }
 
     #[test]

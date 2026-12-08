@@ -170,11 +170,17 @@ jobs:
         if: steps.filter.outputs.code_changed == 'true'
         run: cargo build --release -p larp
 
+      - name: Build optional GUI launcher
+        if: steps.filter.outputs.code_changed == 'true'
+        run: cargo build --release -p larp-launcher
+
       - name: Upload PR test binary (7-day artifact, trusted authors only)
         if: github.event_name == 'pull_request' && steps.filter.outputs.code_changed == 'true' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
         uses: actions/upload-artifact@v4
         with:
           name: larp-pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
-          path: target/release/larp.exe
+          path: |
+            target/release/larp.exe
+            target/release/larp-launcher.exe
           retention-days: 7
           if-no-files-found: error
