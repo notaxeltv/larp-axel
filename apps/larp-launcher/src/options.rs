@@ -591,7 +591,7 @@ mod tests {
     #[test]
     fn all_options_have_unique_valid_keys_and_translations() {
         let mut seen = HashSet::new();
-        assert_eq!(OPTIONS.len(), 33);
+        assert_eq!(OPTIONS.len(), 36);
 
         for cat in OptionCategory::ALL {
             let k = cat.i18n_key();
