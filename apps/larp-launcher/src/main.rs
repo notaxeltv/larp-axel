@@ -8,26 +8,17 @@
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-mod actions;
-mod app;
-mod config;
-mod detect;
-mod icons;
-mod options;
-mod theme;
-mod ui_kit;
-
 use std::path::PathBuf;
-use std::sync::Arc;
 
 use anyhow::Result;
-use eframe::egui::{self, FontData, FontDefinitions, FontFamily};
+use eframe::egui;
 use windows::Win32::Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GetLastError, HANDLE};
 use windows::Win32::System::Threading::CreateMutexW;
 use windows::core::w;
 
-use crate::app::LauncherApp;
-use crate::config::LauncherConfig;
+use larp_launcher::app::LauncherApp;
+use larp_launcher::config::LauncherConfig;
+use larp_launcher::fonts;
 
 struct InstanceGuard(HANDLE);
 
@@ -50,43 +41,6 @@ fn acquire_single_instance() -> Option<InstanceGuard> {
         return None;
     }
     Some(InstanceGuard(handle))
-}
-
-fn install_system_fonts(ctx: &egui::Context, active_lang: &str) {
-    let windir = std::env::var_os("WINDIR").unwrap_or_else(|| "C:\\Windows".into());
-    let fonts_dir = PathBuf::from(windir).join("Fonts");
-
-    let mut defs = FontDefinitions::default();
-    let cjk_order = if active_lang.eq_ignore_ascii_case("zh-TW") {
-        ["msjh.ttc", "msyh.ttc", "simhei.ttf"]
-    } else {
-        ["msyh.ttc", "msjh.ttc", "simhei.ttf"]
-    };
-
-    let mut register_font = |key: &str, file: &str| -> bool {
-        let path = fonts_dir.join(file);
-        let Ok(bytes) = std::fs::read(&path) else {
-            return false;
-        };
-        defs.font_data
-            .insert(key.to_owned(), Arc::new(FontData::from_owned(bytes)));
-        for family in [FontFamily::Proportional, FontFamily::Monospace] {
-            if let Some(list) = defs.families.get_mut(&family) {
-                list.push(key.to_owned());
-            }
-        }
-        true
-    };
-
-    for file in cjk_order {
-        if register_font("win_cjk", file) {
-            break;
-        }
-    }
-    let _ = register_font("win_segoe", "segoeui.ttf");
-    let _ = register_font("win_sym", "seguisym.ttf");
-
-    ctx.set_fonts(defs);
 }
 
 fn main() -> Result<()> {
@@ -119,7 +73,7 @@ fn main() -> Result<()> {
         "Larp Launcher",
         options,
         Box::new(move |cc| {
-            install_system_fonts(&cc.egui_ctx, &active_lang);
+            fonts::install_system_fonts(&cc.egui_ctx, &active_lang);
             Ok(Box::new(LauncherApp::new(cc, launcher_dir, config_loc, cfg)))
         }),
     )

@@ -329,17 +329,19 @@ impl OptionalSdkStatus {
 }
 
 /// Resolves the folder containing `nvngx_dlss.dll`.
-/// When the user picks a Streamline SDK root folder, `bin\x64` is checked automatically.
+/// When the user picks a Streamline SDK root folder, `bin/x64` is checked automatically.
 pub fn resolve_dlss_dir(configured: Option<&Path>, runtime_dir: Option<&Path>) -> OptionalSdkStatus {
     const DLL: &str = "nvngx_dlss.dll";
+    const REL: &[&[&str]] = &[&[], &["bin", "x64"]];
     if let Some(dir) = configured {
-        return find_dll_folder(dir, &[".", r"bin\x64"], DLL)
+        return find_dll_folder(dir, REL, DLL)
             .map(OptionalSdkStatus::Ready)
             .unwrap_or(OptionalSdkStatus::Invalid);
     }
     if let Some(rt) = runtime_dir {
-        for sub in ["dlss", "streamline", r"streamline\bin\x64"] {
-            if let Some(found) = find_dll_folder(&rt.join(sub), &[".", r"bin\x64"], DLL) {
+        for sub in [&["dlss"][..], &["streamline"], &["streamline", "bin", "x64"]] {
+            let base = join_parts(rt, sub);
+            if let Some(found) = find_dll_folder(&base, REL, DLL) {
                 return OptionalSdkStatus::AutoDetected(found);
             }
         }
@@ -350,14 +352,16 @@ pub fn resolve_dlss_dir(configured: Option<&Path>, runtime_dir: Option<&Path>) -
 /// Resolves the folder containing `amd_fidelityfx_loader_dx12.dll`.
 pub fn resolve_fsr_dir(configured: Option<&Path>, runtime_dir: Option<&Path>) -> OptionalSdkStatus {
     const DLL: &str = "amd_fidelityfx_loader_dx12.dll";
+    const REL: &[&[&str]] = &[&[], &["bin", "x64"], &["bin"]];
     if let Some(dir) = configured {
-        return find_dll_folder(dir, &[".", r"bin\x64", "bin"], DLL)
+        return find_dll_folder(dir, REL, DLL)
             .map(OptionalSdkStatus::Ready)
             .unwrap_or(OptionalSdkStatus::Invalid);
     }
     if let Some(rt) = runtime_dir {
-        for sub in ["fsr", "fidelityfx"] {
-            if let Some(found) = find_dll_folder(&rt.join(sub), &[".", r"bin\x64", "bin"], DLL) {
+        for sub in [&["fsr"][..], &["fidelityfx"]] {
+            let base = join_parts(rt, sub);
+            if let Some(found) = find_dll_folder(&base, REL, DLL) {
                 return OptionalSdkStatus::AutoDetected(found);
             }
         }
@@ -365,9 +369,13 @@ pub fn resolve_fsr_dir(configured: Option<&Path>, runtime_dir: Option<&Path>) ->
     OptionalSdkStatus::Unconfigured
 }
 
-fn find_dll_folder(base: &Path, subdirs: &[&str], dll: &str) -> Option<PathBuf> {
-    for sub in subdirs {
-        let candidate = if *sub == "." { base.to_path_buf() } else { base.join(sub) };
+fn join_parts(base: &Path, parts: &[&str]) -> PathBuf {
+    parts.iter().fold(base.to_path_buf(), |acc, part| acc.join(part))
+}
+
+fn find_dll_folder(base: &Path, relative: &[&[&str]], dll: &str) -> Option<PathBuf> {
+    for parts in relative {
+        let candidate = join_parts(base, parts);
         if candidate.join(dll).is_file() {
             return Some(candidate);
         }
@@ -513,6 +521,52 @@ mod tests {
         assert_eq!(ThemeMode::parse("dark"), ThemeMode::Dark);
         assert_eq!(ThemeMode::parse("LIGHT"), ThemeMode::Light);
         assert_eq!(ThemeMode::parse("unknown"), ThemeMode::System);
+    }
+
+    #[test]
+    fn from_ini_keeps_equals_inside_path_values() {
+        let parsed = LauncherConfig::from_ini(
+            "[launcher]\ngame_dir = D:\\Titles\\Game=Edition\\scarlett\n",
+        );
+        assert_eq!(
+            parsed.game_dir.as_deref(),
+            Some(Path::new(r"D:\Titles\Game=Edition\scarlett"))
+        );
+    }
+
+    #[test]
+    fn console_and_budget_parse_round_trip() {
+        for mode in [
+            ConsoleSelection::Auto,
+            ConsoleSelection::SeriesX,
+            ConsoleSelection::SeriesS,
+        ] {
+            assert_eq!(ConsoleSelection::parse(mode.as_str()), mode);
+        }
+        assert_eq!(ConsoleSelection::parse("series-x"), ConsoleSelection::SeriesX);
+        assert_eq!(ConsoleSelection::parse("nope"), ConsoleSelection::Auto);
+
+        for budget in [
+            BudgetSelection::Auto,
+            BudgetSelection::Default,
+            BudgetSelection::Mb(2500),
+        ] {
+            assert_eq!(BudgetSelection::parse(&budget.as_str()), budget);
+        }
+        assert_eq!(BudgetSelection::parse("2500"), BudgetSelection::Mb(2500));
+    }
+
+    #[test]
+    fn dlss_resolver_finds_nested_streamline_layout_under_runtime() {
+        let dir = temp_dir("rt_streamline");
+        let nested = dir.join("streamline").join("bin").join("x64");
+        std::fs::create_dir_all(&nested).unwrap();
+        std::fs::write(nested.join("nvngx_dlss.dll"), b"MZ").unwrap();
+        assert_eq!(
+            resolve_dlss_dir(None, Some(&dir)),
+            OptionalSdkStatus::AutoDetected(nested)
+        );
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

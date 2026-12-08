@@ -178,6 +178,12 @@ impl LauncherApp {
 
     fn spawn_nv_check(&self, ctx: &egui::Context) {
         let Some(larp_exe) = self.runtime.larp_exe.clone() else {
+            // Leave Checking only while a probe is in flight; without larp.exe
+            // there is nothing to query.
+            let _ = self.tx.send(BgEvent::NvHeapChecked(NvHeapStatus::Unknown(
+                i18n::text("launcher.larp_exe.missing").to_owned(),
+            )));
+            ctx.request_repaint();
             return;
         };
         let tx = self.tx.clone();
@@ -836,6 +842,7 @@ impl LauncherApp {
                 });
             if self.cfg.language != prev {
                 i18n::set_language(Some(&self.cfg.language));
+                crate::fonts::install_system_fonts(ui.ctx(), i18n::language());
                 self.save_config();
             }
 
@@ -1080,7 +1087,7 @@ impl LauncherApp {
                             i18n::text("launcher.d3d12.ready"),
                         );
                     } else {
-                        ui_kit::status_pill(ui, pal, pal.state_amber, "D3D12 1.620.2");
+                        ui_kit::status_pill(ui, pal, pal.state_amber, i18n::text("launcher.pill.d3d12"));
                     }
                 }
 
@@ -1122,15 +1129,22 @@ impl LauncherApp {
                                 i18n::text("launcher.nv.not_nvidia"),
                             );
                         }
-                        NvHeapStatus::Unknown(_) => {}
+                        NvHeapStatus::Unknown(msg) => {
+                            ui_kit::status_pill(
+                                ui,
+                                pal,
+                                pal.state_amber,
+                                &i18n::format("launcher.nv.unknown", &[msg]),
+                            );
+                        }
                     }
                 }
 
                 if self.dlss_status.resolved_path().is_some() {
-                    ui_kit::status_pill(ui, pal, pal.accent_cyan, "DLSS");
+                    ui_kit::status_pill(ui, pal, pal.accent_cyan, i18n::text("launcher.pill.dlss"));
                 }
                 if self.fsr_status.resolved_path().is_some() {
-                    ui_kit::status_pill(ui, pal, pal.accent_cyan, "FSR");
+                    ui_kit::status_pill(ui, pal, pal.accent_cyan, i18n::text("launcher.pill.fsr"));
                 }
             });
 
@@ -1221,7 +1235,15 @@ impl LauncherApp {
                             i18n::text("launcher.nv.checking"),
                         );
                     }
-                    NvHeapStatus::NotNvidia | NvHeapStatus::Unknown(_) => {}
+                    NvHeapStatus::Unknown(msg) => {
+                        ui_kit::status_pill(
+                            ui,
+                            pal,
+                            pal.state_amber,
+                            &i18n::format("launcher.nv.unknown", &[msg]),
+                        );
+                    }
+                    NvHeapStatus::NotNvidia => {}
                 }
             });
 
@@ -1328,8 +1350,10 @@ impl LauncherApp {
 
             let rec = detect::recommend_profile(self.gpu.as_ref());
             let rec_console_name = match rec.console {
-                ConsoleSelection::SeriesX | ConsoleSelection::Auto => "Xbox Series X",
-                ConsoleSelection::SeriesS => "Xbox Series S",
+                ConsoleSelection::SeriesX | ConsoleSelection::Auto => {
+                    i18n::text("launcher.console.series_x_short")
+                }
+                ConsoleSelection::SeriesS => i18n::text("launcher.console.series_s_short"),
             };
             let rec_budget_label = match rec.stream_budget {
                 BudgetSelection::Mb(mb) => i18n::format("launcher.budget.mb", &[&mb]),
@@ -1368,7 +1392,7 @@ impl LauncherApp {
                     pal,
                     "preset_x",
                     card_w,
-                    "Xbox Series X",
+                    i18n::text("launcher.console.series_x_short"),
                     i18n::text("launcher.card.preset_desc_x"),
                     (rec.console == ConsoleSelection::SeriesX).then_some(rec_console_name),
                     self.cfg.console_mode == ConsoleSelection::SeriesX,
@@ -1380,7 +1404,7 @@ impl LauncherApp {
                     pal,
                     "preset_s",
                     card_w,
-                    "Xbox Series S",
+                    i18n::text("launcher.console.series_s_short"),
                     i18n::text("launcher.card.preset_desc_s"),
                     (rec.console == ConsoleSelection::SeriesS).then_some(rec_console_name),
                     self.cfg.console_mode == ConsoleSelection::SeriesS,
@@ -1764,10 +1788,15 @@ impl LauncherApp {
             SdkKind::D3d12 => "launcher.d3d12",
         };
         let (pill_color, pill_text, detail_text) = match status {
-            OptionalSdkStatus::Ready(p) | OptionalSdkStatus::AutoDetected(p) => (
+            OptionalSdkStatus::Ready(p) => (
                 pal.state_mint,
                 i18n::text("launcher.status.ready"),
-                Some(p.display().to_string()),
+                Some(i18n::format(&format!("{prefix}.status_ready"), &[&p.display()])),
+            ),
+            OptionalSdkStatus::AutoDetected(p) => (
+                pal.state_mint,
+                i18n::text("launcher.status.ready"),
+                Some(i18n::format(&format!("{prefix}.status_auto"), &[&p.display()])),
             ),
             OptionalSdkStatus::Invalid => (
                 pal.state_coral,
