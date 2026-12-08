@@ -4,6 +4,8 @@
 
 ---
 
+> **Optional GUI Launcher (`larp-launcher.exe`):** place it in `Larp\` or `Larp\bin\` to configure folders, Series S/X presets, NVIDIA shader heap (`nv-profile`), launch-time `LARP_*` options, official SDK helpers, safe cache cleanup, and `zip-logs` without changing `larp.exe` CLI behaviour.
+
 ## 1. Prerequisites & Folder Layout
 
 To run the game, you need **two things**:
