@@ -669,10 +669,12 @@ impl eframe::App for LauncherApp {
                 ui_kit::top_gradient_bar(ui, pal);
             });
 
-        // Fixed 214px Left Sidebar Navigation
+        // Left sidebar: default 214px, resizable for smaller windows.
         egui::SidePanel::left("sidebar")
-            .exact_width(214.0)
-            .resizable(false)
+            .default_width(214.0)
+            .min_width(168.0)
+            .max_width(280.0)
+            .resizable(true)
             .frame(
                 egui::Frame::new()
                     .fill(pal.bg_sidebar)
