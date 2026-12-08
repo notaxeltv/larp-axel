@@ -109,6 +109,7 @@
     "launcher.launch.btn": "啟動遊戲",
     "launcher.launch.hint_first_compile": "提示：首次啟動或清空快取後，請等待畫面頂部管線預編譯進度條完成，控制器與鍵鼠才會恢復回應。",
     "launcher.launch.running": "執行中...",
+    "launcher.launch.shortcut": "按 Ctrl+Enter 啟動",
     "launcher.nav.components": "目錄與元件",
     "launcher.nav.diagnostics": "日誌與診斷",
     "launcher.nav.options": "可選參數",

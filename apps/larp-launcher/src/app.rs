@@ -651,6 +651,16 @@ impl eframe::App for LauncherApp {
         self.sync_native_theme(ctx, pal);
         self.drain_events(ctx);
 
+        const LAUNCH: egui::KeyboardShortcut =
+            egui::KeyboardShortcut::new(egui::Modifiers::COMMAND, egui::Key::Enter);
+        if self.page == NavPage::Overview
+            && !self.game_running
+            && self.launch_blocker().is_none()
+            && ctx.input_mut(|i| i.consume_shortcut(&LAUNCH))
+        {
+            self.trigger_launch(ctx);
+        }
+
         // Top 3px Darner-inspired Pink -> Violet -> Cyan accent bar
         egui::TopBottomPanel::top("accent_strip")
             .exact_height(3.0)
@@ -1490,9 +1500,12 @@ impl LauncherApp {
                     } else {
                         i18n::text("launcher.launch.btn")
                     };
-                    if ui_kit::gradient_cta_button(ui, pal, label, can_launch, self.game_running)
-                        .clicked()
-                    {
+                    let launch_resp =
+                        ui_kit::gradient_cta_button(ui, pal, label, can_launch, self.game_running);
+                    if can_launch {
+                        launch_resp.clone().on_hover_text(i18n::text("launcher.launch.shortcut"));
+                    }
+                    if launch_resp.clicked() {
                         self.trigger_launch(ctx);
                     }
                 });

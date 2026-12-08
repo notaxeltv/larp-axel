@@ -107,6 +107,7 @@
     "launcher.launch.btn": "Launch Title",
     "launcher.launch.hint_first_compile": "Tip: On first launch or after clearing cache, wait for the top pipeline compilation bar to finish before controller/keyboard input responds.",
     "launcher.launch.running": "Title Running...",
+    "launcher.launch.shortcut": "Ctrl+Enter to launch",
     "launcher.nav.components": "Folders & SDKs",
     "launcher.nav.diagnostics": "Diagnostics",
     "launcher.nav.options": "Launch Options",

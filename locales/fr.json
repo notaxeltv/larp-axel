@@ -110,6 +110,7 @@
     "launcher.launch.btn": "Lancer le titre",
     "launcher.launch.hint_first_compile": "Astuce : Au premier lancement ou après vidage du cache, attendez la fin de la barre de compilation en haut avant que manette et clavier répondent.",
     "launcher.launch.running": "Titre en cours...",
+    "launcher.launch.shortcut": "Ctrl+Entrée pour lancer",
     "launcher.nav.components": "Dossiers & SDK",
     "launcher.nav.diagnostics": "Diagnostics",
     "launcher.nav.options": "Options",

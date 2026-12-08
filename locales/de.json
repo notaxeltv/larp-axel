@@ -110,6 +110,7 @@
     "launcher.launch.btn": "Titel starten",
     "launcher.launch.hint_first_compile": "Hinweis: Beim ersten Start oder nach Cache-Löschung warten, bis die obere Pipeline-Kompilierung endet, bevor Eingaben reagieren.",
     "launcher.launch.running": "Titel läuft...",
+    "launcher.launch.shortcut": "Strg+Enter zum Starten",
     "launcher.nav.components": "Ordner & SDKs",
     "launcher.nav.diagnostics": "Diagnose",
     "launcher.nav.options": "Startoptionen",

@@ -110,6 +110,7 @@
     "launcher.launch.btn": "启动游戏",
     "launcher.launch.hint_first_compile": "提示：首次启动或清空缓存后，请等待画面顶部管线预编译进度条走完，手柄/键鼠才会恢复响应。",
     "launcher.launch.running": "正在运行...",
+    "launcher.launch.shortcut": "按 Ctrl+Enter 启动",
     "launcher.nav.components": "目录与组件",
     "launcher.nav.diagnostics": "日志与诊断",
     "launcher.nav.options": "可选参数",

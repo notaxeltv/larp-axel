@@ -106,6 +106,7 @@
     "launcher.launch.btn": "Uruchom tytuł",
     "launcher.launch.hint_first_compile": "Wskazówka: Przy pierwszym uruchomieniu lub po wyczyszczeniu cache poczekaj na ukończenie paska kompilacji na górze ekranu, zanim kontroler/klawiatura zaczną reagować.",
     "launcher.launch.running": "Tytuł działa...",
+    "launcher.launch.shortcut": "Ctrl+Enter, aby uruchomić",
     "launcher.nav.components": "Foldery i SDK",
     "launcher.nav.diagnostics": "Diagnostyka",
     "launcher.nav.options": "Opcje",

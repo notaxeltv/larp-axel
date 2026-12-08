@@ -106,6 +106,7 @@
     "launcher.launch.btn": "Iniciar jogo",
     "launcher.launch.hint_first_compile": "Dica: Na primeira execução ou após limpar o cache, aguarde a barra superior de compilação concluir antes de usar teclado/controle.",
     "launcher.launch.running": "Em execução...",
+    "launcher.launch.shortcut": "Ctrl+Enter para iniciar",
     "launcher.nav.components": "Pastas e SDKs",
     "launcher.nav.diagnostics": "Diagnóstico",
     "launcher.nav.options": "Opções",

@@ -107,6 +107,7 @@
     "launcher.launch.btn": "Avvia titolo",
     "launcher.launch.hint_first_compile": "Suggerimento: al primo avvio o dopo aver svuotato la cache, attendi il completamento della barra di compilazione delle pipeline in alto prima che tastiera/controller rispondano.",
     "launcher.launch.running": "Titolo in esecuzione...",
+    "launcher.launch.shortcut": "Ctrl+Invio per avviare",
     "launcher.nav.components": "Cartelle e SDK",
     "launcher.nav.diagnostics": "Diagnostica",
     "launcher.nav.options": "Opzioni di avvio",

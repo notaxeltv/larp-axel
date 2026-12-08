@@ -107,6 +107,7 @@
     "launcher.launch.btn": "Başlat",
     "launcher.launch.hint_first_compile": "İpucu: İlk açılışta veya önbelleği temizledikten sonra kontrolcü/klavye tepki vermeden önce üstteki ardışık düzen derleme çubuğunun bitmesini bekleyin.",
     "launcher.launch.running": "Çalışıyor...",
+    "launcher.launch.shortcut": "Başlatmak için Ctrl+Enter",
     "launcher.nav.components": "Klasörler ve SDK",
     "launcher.nav.diagnostics": "Tanılama",
     "launcher.nav.options": "Seçenekler",

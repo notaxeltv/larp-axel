@@ -109,6 +109,7 @@
     "launcher.launch.btn": "Запустить игру",
     "launcher.launch.hint_first_compile": "Совет: при первом запуске или после очистки кэша дождитесь завершения полосы компиляции пайплайнов вверху, прежде чем заработают геймпад и клавиатура.",
     "launcher.launch.running": "Игра запущена...",
+    "launcher.launch.shortcut": "Ctrl+Enter для запуска",
     "launcher.nav.components": "Папки и SDK",
     "launcher.nav.diagnostics": "Диагностика",
     "launcher.nav.options": "Параметры запуска",
