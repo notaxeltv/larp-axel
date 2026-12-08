@@ -2530,6 +2530,11 @@ impl LauncherApp {
             return;
         };
 
+        if ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
+            self.show_clear_cache_modal = false;
+            return;
+        }
+
         let screen = ctx.content_rect();
         let scrim_alpha = if pal.is_dark { 165 } else { 110 };
         egui::Area::new(Id::new("modal_scrim"))
