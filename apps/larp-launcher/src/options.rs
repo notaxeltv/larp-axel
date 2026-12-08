@@ -398,6 +398,13 @@ pub const OPTIONS: &[OptionSpec] = &[
         desc_key: "launcher.opt.item.keep_graphics_pipelines.desc",
         control: OptionControl::Choice(CHOICE_DEFAULT_ON),
     },
+    OptionSpec {
+        env_key: "LARP_DSP_REVERB",
+        category: OptionCategory::MemoryPerf,
+        label_key: "launcher.opt.item.dsp_reverb.label",
+        desc_key: "launcher.opt.item.dsp_reverb.desc",
+        control: OptionControl::Choice(CHOICE_DEFAULT_OFF),
+    },
     // HDR, Window & Movies (6)
     OptionSpec {
         env_key: "LARP_HDR",
@@ -558,6 +565,20 @@ pub const OPTIONS: &[OptionSpec] = &[
         category: OptionCategory::ModsDiag,
         label_key: "launcher.opt.item.dlss_log.label",
         desc_key: "launcher.opt.item.dlss_log.desc",
+        control: OptionControl::Choice(CHOICE_DEFAULT_ON),
+    },
+    OptionSpec {
+        env_key: "LARP_BYTE_VIEWS",
+        category: OptionCategory::ModsDiag,
+        label_key: "launcher.opt.item.byte_views.label",
+        desc_key: "launcher.opt.item.byte_views.desc",
+        control: OptionControl::Choice(CHOICE_DEFAULT_OFF),
+    },
+    OptionSpec {
+        env_key: "LARP_ALLOW_NO_RT",
+        category: OptionCategory::ModsDiag,
+        label_key: "launcher.opt.item.allow_no_rt.label",
+        desc_key: "launcher.opt.item.allow_no_rt.desc",
         control: OptionControl::Choice(CHOICE_DEFAULT_ON),
     },
 ];
