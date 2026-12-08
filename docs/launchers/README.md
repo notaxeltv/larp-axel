@@ -1,3 +1,5 @@
+> **Also available:** the optional native GUI launcher (`apps/larp-launcher` / `larp-launcher.exe`) covers the same Series S/X + input presets with folder pickers, `nv-profile`, Launch Options, and diagnostics.
+
 # Windows Launcher Templates (KB+M, Xbox, PlayStation)
 
 Ready-to-use, pure-ASCII `.bat` launchers for the root of a LarpCity `Larp\` runtime folder (next to `bin\`, `controls.ini`, `cache\`, and `data\`).

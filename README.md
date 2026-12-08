@@ -44,6 +44,8 @@ Both the **untouched original `larp` release (`1c2a608`)** and **LarpCity** (our
 
 ---
 
+> **Optional GUI Launcher (`larp-launcher.exe`):** Drop `larp-launcher.exe` into your `Larp\` or `Larp\bin\` folder for a native desktop launcher (`eframe`/`egui`) with folder setup, Series S/X presets, NVIDIA `nv-profile` controls, launch-time `LARP_*` options, official D3D12/DLSS/FSR helpers, safe cache cleanup, and `zip-logs`. `larp.exe` CLI behaviour is unchanged.
+
 ## 5-Step Quick Start
 
 > **Easiest:** Download the **FULL** zip from [**Releases**](https://github.com/larpcity/larp/releases/latest) (e.g. `larp-v1.1.11-windows-nvidia-FULL.zip`, or `-linux-proton-FULL.zip`; AMD Radeon users use the latest **`-amd`** pre-release such as `v1.1.11-amd`) — it is the complete ready-to-run `Larp\` folder (`configure.cmd`, `series-s.cmd`, `series-x.cmd`, `bin\larp.exe`, `bin\dlss\`, `bin\fsr\`, `bin\D3D12\`, `bin\shader-replace\`). This is LarpCity's complete package: no CNF base package or files from another fork are needed. Extract it, run `configure.cmd` once (point it at your own game folder), then `series-x.cmd` / `series-s.cmd`. The smaller **UPDATE** zip (`~15.7 MB`) is only for people who already have a working `Larp\` folder (it replaces `bin\larp.exe` and keeps saves, settings, and shader cache intact).
@@ -129,7 +131,10 @@ Requirements: Windows 10/11 x64, Rust (`stable`), Visual Studio 2022 C++ Build T
 $env:RUSTUP_TOOLCHAIN = 'stable'
 cargo test --workspace
 cargo build --release -p larp
+# Optional GUI launcher (Windows):
+cargo build --release -p larp-launcher
 # Then copy target\release\larp.exe into your Larp\bin\ folder!
+# Optionally also copy target\release\larp-launcher.exe into Larp\ or Larp\bin\
 ```
 
 ### Running a source build in place
